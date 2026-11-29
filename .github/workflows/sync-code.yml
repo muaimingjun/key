@@ -1,9 +1,10 @@
-name: Sync To Gitee
+name: Sync Gitee & Gitcode
 
 on: [ push, delete, create ]
 
 jobs:
-  build:
+  gitee:
+    name: Sync to Gitee
     runs-on: ubuntu-latest
     steps:
       - name: Sync to Gitee
@@ -13,12 +14,13 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_KEY }}
         with:
           # 注意替换为你的 GitHub 源仓库地址
-          source-repo: git@github.com:hyh1750522171/key.git
+          source-repo: git@github.com:muaimingjun/key.git
           # 注意替换为你的 Gitee 目标仓库地址
           destination-repo: git@gitee.com:muaimingjun/key.git
 
 
-  resources:
+  gitcode:
+    name: Sync to Gitcode
     runs-on: ubuntu-latest
     steps:
       - name: Sync to Gitcode
@@ -28,6 +30,6 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_KEY }}
         with:
           # 注意替换为你的 GitHub 源仓库地址
-          source-repo: git@github.com:hyh1750522171/key.git
-          # 注意替换为你的 Gitee 目标仓库地址
-          destination-repo: git@gitcode.com:hyh1750522171/key.git
+          source-repo: git@github.com:muaimingjun/key.git
+          # 注意替换为你的 Gitcode 目标仓库地址
+          destination-repo: git@gitcode.com:muaimingjun/key.git
